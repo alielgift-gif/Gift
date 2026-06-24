@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliel Gift — Zərif Bujuteriya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#FFF5F6;--sakura:#E5989B;--plum:#B56576;--plum-dark:#8E4A5A;--gold:#C9A96E;--gold-light:#E8D5A3}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:#2D2D2D}
+.font-display{font-family:'Playfair Display',serif}
+.text-gold{color:var(--gold)}
+.bg-gold{background:var(--gold)}
+.border-gold{border-color:var(--gold)}
+.bg-cream{background:var(--cream)}
+.bg-sakura{background:var(--sakura)}
+.text-plum{color:var(--plum)}
+.bg-plum{background:var(--plum)}
+.bg-plum-dark{background:var(--plum-dark)}
+.hover\:bg-plum-dark:hover{background:var(--plum-dark)}
+.text-plum-dark{color:var(--plum-dark)}
+.border-plum{border-color:var(--plum)}
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#f1f1f1}
+::-webkit-scrollbar-thumb{background:var(--sakura);border-radius:3px}
+/* Cart sidebar */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.active{opacity:1;pointer-events:auto}
+.cart-sidebar{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100vh;background:#fff;z-index:50;box-shadow:-4px 0 30px rgba(0,0,0,.1);transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-sidebar.open{right:0}
+/* Admin overlay */
+.admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.admin-overlay.active{opacity:1;pointer-events:auto}
+.admin-panel{position:fixed;inset:20px;background:#fff;z-index:70;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:scale(.95);transition:all .3s cubic-bezier(.4,0,.2,1)}
+.admin-panel.active{opacity:1;pointer-events:auto;transform:scale(1)}
+/* Product card */
+.product-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(181,101,118,.08);transition:all .3s;cursor:default}
+.product-card:hover{box-shadow:0 8px 30px rgba(181,101,118,.15);transform:translateY(-2px)}
+.product-card .img-wrap{height:220px;background:#fafafa;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.product-card .img-wrap img{width:100%;height:100%;object-fit:contain;padding:16px;transition:transform .5s}
+.product-card:hover .img-wrap img{transform:scale(1.05)}
+.product-card .img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--cream),#fce8ea);color:var(--sakura);font-size:48px}
+/* Category tab */
+.cat-tab{padding:6px 18px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;background:#fff;border:1.5px solid #eee;color:#666}
+.cat-tab.active{background:var(--plum);color:#fff;border-color:var(--plum)}
+.cat-tab:hover:not(.active){border-color:var(--sakura);color:var(--plum)}
+/* Stock badge */
+.stock-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.stock-badge.inStock{background:#e8f5e9;color:#2e7d32}
+.stock-badge.outOfStock{background:#fce4ec;color:#c62828}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 20px;border-radius:10px;font-weight:500;font-size:14px;transition:all .2s;border:none;cursor:pointer}
+.btn-primary{background:var(--plum);color:#fff}
+.btn-primary:hover{background:var(--plum-dark)}
+.btn-outline{background:transparent;border:1.5px solid var(--plum);color:var(--plum)}
+.btn-outline:hover{background:var(--plum);color:#fff}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#b8944e}
+.btn-ghost{background:transparent;color:#666}
+.btn-ghost:hover{background:#f5f5f5}
+.btn-danger{background:#dc3545;color:#fff}
+.btn-danger:hover{background:#c82333}
+.btn-sm{padding:5px 12px;font-size:12px}
+/* Toast */
+.toast-container{position:fixed;top:20px;right:20px;z-index:100;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 20px;border-radius:12px;color:#fff;font-size:14px;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,.15);animation:slideIn .3s ease;display:flex;align-items:center;gap:10px;min-width:280px}
+.toast.success{background:#2e7d32}
+.toast.error{background:#c62828}
+.toast.info{background:var(--plum)}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:80;display:none;align-items:center;justify-content:center}
+.modal-overlay.active{display:flex}
+.modal-box{background:#fff;border-radius:16px;padding:30px;max-width:480px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:modalIn .25s ease}
+@keyframes modalIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+/* Anti-gravity */
+.anti-gravity-container{position:relative;min-height:100vh;width:100%}
+.anti-gravity-container .product-card{position:absolute;width:280px;will-change:transform}
+/* Admin tabs */
+.admin-tab{padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;color:#666}
+.admin-tab.active{background:var(--plum);color:#fff}
+.admin-tab:hover:not(.active){background:#f5f5f5;color:var(--plum)}
+/* Search */
+.search-input{width:100%;padding:10px 16px 10px 40px;border:1.5px solid #eee;border-radius:12px;font-size:14px;outline:none;transition:border .2s;background:#fff}
+.search-input:focus{border-color:var(--sakura)}
+/* Form */
+.form-input{width:100%;padding:8px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none;transition:border .2s}
+.form-input:focus{border-color:var(--sakura);box-shadow:0 0 0 3px rgba(229,152,155,.15)}
+.form-select{width:100%;padding:8px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:14px;outline:none;transition:border .2s;background:#fff;cursor:pointer}
+/* Table */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #f0f0f0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#fafafa;padding:10px 12px;text-align:left;font-weight:600;color:#555;border-bottom:1px solid #eee;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #f5f5f5;vertical-align:middle}
+tr:hover td{background:#fafafa}
+/* File input hidden */
+.file-input-hidden{display:none}
+/* Print */
+@media print{
+  body{background:#fff!important}
+  .no-print,.cart-sidebar,.admin-overlay,.admin-panel,.cart-overlay,.toast-container,#instaBtn,.add-to-cart,.stock-badge,.cat-tab,.search-wrap,.header-actions{display:none!important}
+  .product-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:20px!important;padding:0!important}
+  .product-card{break-inside:avoid;box-shadow:none!important;border:1px solid #ddd!important;border-radius:8px!important}
+  .product-card:hover{transform:none!important}
+  header{border:none!important;padding:10px 0!important}
+  .img-wrap{height:180px!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="no-print" style="position:sticky;top:0;z-index:30;background:rgba(255,245,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(229,152,155,.2)">
+  <div style="max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:10px;cursor:pointer" ondblclick="showAdminLogin()" title="Aliel Gift">
+      <div style="width:36px;height:36px;background:var(--plum);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;font-family:'Playfair Display',serif">A</div>
+      <div>
+        <div class="font-display" style="font-size:18px;font-weight:700;color:var(--plum);line-height:1.2">Aliel Gift</div>
+        <div style="font-size:10px;color:#999;letter-spacing:1px;text-transform:uppercase">Zərif Bujuteriya</div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:200px;max-width:400px;position:relative">
+      <i data-lucide="search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#aaa;pointer-events:none"></i>
+      <input type="text" id="searchInput" class="search-input" placeholder="Məhsul axtar..." oninput="renderCatalog()">
+    </div>
+    <div id="catTabs" style="display:flex;gap:6px;flex-wrap:wrap;flex:1"></div>
+    <div class="header-actions" style="display:flex;align-items:center;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="openPrint()" title="Çap et"><i data-lucide="printer" style="width:16px;height:16px"></i></button>
+      <button class="btn btn-primary btn-sm" onclick="toggleCart()" style="position:relative">
+        <i data-lucide="shopping-bag" style="width:18px;height:18px"></i>
+        <span id="cartCount" style="position:absolute;top:-6px;right:-6px;background:var(--gold);color:#fff;font-size:10px;font-weight:700;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main style="max-width:1280px;margin:0 auto;padding:20px">
+  <div id="catalogContainer">
+    <div id="productGrid" class="product-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px"></div>
+    <div id="emptyState" style="display:none;text-align:center;padding:60px 20px;color:#999">
+      <i data-lucide="package" style="width:48px;height:48px;margin:0 auto 16px;opacity:.4"></i>
+      <p style="font-size:16px">Heç bir məhsul tapılmadı</p>
+    </div>
+  </div>
+</main>
+
+<!-- ===== CART OVERLAY ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div style="padding:20px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <h3 class="font-display" style="font-size:20px;color:var(--plum)">Səbət</h3>
+      <span id="cartItemCount" style="font-size:13px;color:#999">0 məhsul</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="toggleCart()"><i data-lucide="x" style="width:18px;height:18px"></i></button>
+  </div>
+  <div id="cartItems" style="flex:1;overflow-y:auto;padding:16px 20px"></div>
+  <div id="cartFooter" style="padding:16px 20px;border-top:1px solid #f0f0f0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span style="font-size:14px;color:#666">Cəmi:</span>
+      <span id="cartTotal" class="font-display" style="font-size:24px;font-weight:700;color:var(--plum)">0 AZN</span>
+    </div>
+    <button id="instaBtn" class="btn btn-gold" style="width:100%;padding:12px" onclick="orderViaInstagram()">
+      <i data-lucide="camera" style="width:18px;height:18px"></i>
+      Sifariş üçün yaz
+    </button>
+    <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:6px" onclick="clearCart()">Səbəti təmizlə</button>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN MODAL ===== -->
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="modal-box" style="max-width:380px">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="width:56px;height:56px;background:var(--plum);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+        <i data-lucide="lock" style="width:28px;height:28px;color:#fff"></i>
+      </div>
+      <h3 class="font-display" style="font-size:22px;color:var(--plum)">Şifrə tələb olunur</h3>
+      <p style="font-size:13px;color:#999;margin-top:4px">Davam etmək üçün şifrəni daxil edin</p>
+    </div>
+    <input type="password" id="adminPassInput" class="form-input" placeholder="Şifrə" style="margin-bottom:12px" onkeydown="if(event.key==='Enter')loginAdmin()">
+    <button class="btn btn-primary" style="width:100%" onclick="loginAdmin()">Daxil ol</button>
+    <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:6px" onclick="closeAdminLogin()">Ləğv et</button>
+  </div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdmin()"></div>
+<div class="admin-panel" id="adminPanel">
+  <div style="padding:16px 24px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:32px;height:32px;background:var(--plum);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;font-family:'Playfair Display',serif">A</div>
+      <h3 class="font-display" style="font-size:20px;color:var(--plum)">Admin Dashboard</h3>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-danger btn-sm" onclick="closeAdmin()"><i data-lucide="x" style="width:16px;height:16px"></i> Bağla</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;padding:12px 24px;border-bottom:1px solid #f5f5f5;flex-wrap:wrap;flex-shrink:0">
+    <button class="admin-tab active" data-tab="stats" onclick="switchAdminTab('stats')"><i data-lucide="bar-chart-3" style="width:16px;height:16px"></i> Statistika</button>
+    <button class="admin-tab" data-tab="inventory" onclick="switchAdminTab('inventory')"><i data-lucide="package" style="width:16px;height:16px"></i> İnventar</button>
+    <button class="admin-tab" data-tab="sales" onclick="switchAdminTab('sales')"><i data-lucide="receipt" style="width:16px;height:16px"></i> Satışlar</button>
+    <button class="admin-tab" data-tab="settings" onclick="switchAdminTab('settings')"><i data-lucide="settings" style="width:16px;height:16px"></i> Ayarlar</button>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:20px 24px">
+    <!-- Stats -->
+    <div id="adminStats" class="admin-tab-content"></div>
+    <!-- Inventory -->
+    <div id="adminInventory" class="admin-tab-content" style="display:none"></div>
+    <!-- Sales -->
+    <div id="adminSales" class="admin-tab-content" style="display:none"></div>
+    <!-- Settings -->
+    <div id="adminSettings" class="admin-tab-content" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ===== ORDER CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="orderConfirmModal">
+  <div class="modal-box" style="max-width:420px">
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="width:56px;height:56px;background:#e8f5e9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+        <i data-lucide="check-circle" style="width:28px;height:28px;color:#2e7d32"></i>
+      </div>
+      <h3 class="font-display" style="font-size:20px;color:var(--plum)">Sifariş tamamlandı?</h3>
+      <p style="font-size:14px;color:#666;margin-top:8px">Bu sifarişi tamamlanmış kimi qeyd edib mühasibatlığa əlavə edək?</p>
+    </div>
+    <div id="orderConfirmSummary" style="background:#f9f9f9;border-radius:12px;padding:16px;margin-bottom:16px"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeOrderConfirm(false)">Xeyr</button>
+      <button class="btn btn-primary" style="flex:1" onclick="closeOrderConfirm(true)">Bəli, qeyd et</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== HIDDEN FILE INPUTS ===== -->
+<input type="file" id="csvFileInput" class="file-input-hidden" accept=".csv" onchange="handleCSVImport(event)">
+<input type="file" id="importFileInput" class="file-input-hidden" accept=".json" onchange="handleJSONImport(event)">
+<input type="file" id="imageFileInput" class="file-input-hidden" accept="image/*" onchange="handleImageUpload(event)">
+
+<script>
+// =============================================
+// DATA LAYER
+// =============================================
+const DEFAULT_PRODUCTS = [
+  {id:1,category:"sırğa",name:"Sırğa - qızılı baget daşlı-3",sku:"a1-0054",cost:4.3,price:7.5,stock:1},
+  {id:2,category:"sırğa",name:"Sırğa - qızılı limon 2",sku:"a1-0053",cost:2,price:5,stock:1},
+  {id:3,category:"qolbaq",name:"Qolbaq - ip çəhrayı hörmə",sku:"a1-0052",cost:2.3,price:4.3,stock:2},
+  {id:4,category:"dəst",name:"Dəst- gümüşü tək daş kənarı qaşlı",sku:"a1-0051",cost:2.25,price:9,stock:1},
+  {id:5,category:"sırğa",name:"Sırğa - qızılı ikili görüntülü hoop drop",sku:"a1-0050",cost:2.5,price:6.5,stock:0},
+  {id:6,category:"sırğa",name:"Sırğa - gümüşü parlaq baget daşlı",sku:"a1-0049",cost:2.8,price:6,stock:2},
+  {id:7,category:"boyunbağı",name:"Boyunbağı - qızılı oval qaş klonlu",sku:"a1-0048",cost:3.8,price:7.5,stock:1},
+  {id:8,category:"qolbaq",name:"Qolbaq - ip çəhrayı sadə",sku:"a1-0047",cost:1.6,price:3.5,stock:2},
+  {id:9,category:"qolbaq",name:"Qolbaq - ip çəhrayı ürəkli",sku:"a1-0046",cost:3.5,price:4.5,stock:2},
+  {id:10,category:"sırğa",name:"Sırğa - qızılı 8 formalı cappuccino",sku:"a1-0045",cost:1.8,price:5,stock:1},
+  {id:11,category:"sırğa",name:"Sırğa - qızılı çiçək formalı ağ",sku:"a1-0044",cost:1.6,price:5,stock:2},
+  {id:12,category:"qolbaq",name:"Qolbaq - ip çəhrayı ikili",sku:"a1-0043",cost:2.1,price:5.5,stock:1},
+  {id:13,category:"dəst",name:"Dəst - gümüşü boyunbağı - qolbaq ürək charm'lı polad",sku:"a1-0042",cost:3.45,price:8.5,stock:1},
+  {id:14,category:"sırğa",name:"Sırğa - qızılı çiçək qaşlı kiçik",sku:"a1-0041",cost:1.8,price:4.5,stock:1}
+];
+
+const JPG_BASE = 'SVG/';
+const JPG_MAP = {
+  "Sırğa - qızılı baget daşlı-3":"item_IMG-20250808-WA0053.jpg",
+  "Sırğa - qızılı limon 2":"item_1bedda9d-cc3e-4435-b6e3-411ca3736615.jpg",
+  "Qolbaq - ip çəhrayı hörmə":"item_9d9413c5-18c0-4f50-af07-bdee93d40867.jpg",
+  "Dəst- gümüşü tək daş kənarı qaşlı":"item_94e17757-2691-4c0d-b4b0-403e11c3c5aa.jpg",
+  "Sırğa - gümüşü parlaq baget daşlı":"item_IMG-20250808-WA0053.jpg",
+  "Boyunbağı - qızılı oval qaş klonlu":"item_c4ccaf36-9d66-40b7-81d2-2f1e96c22ef1.jpg",
+  "Qolbaq - ip çəhrayı sadə":"item_ac535e31-cefe-462f-a105-a7c3ed5c331b.jpg",
+  "Qolbaq - ip çəhrayı ürəkli":"item_c40e0431-769a-431b-bbb4-5bd561e7ee6e.jpg",
+  "Sırğa - qızılı 8 formalı cappuccino":"item_42600c34-84ea-4bc2-a182-52c812b56719.jpg",
+  "Sırğa - qızılı çiçək formalı ağ":"item_b6715a8a-17c9-45a8-aa66-9fb5ce86ce6a.jpg",
+  "Qolbaq - ip çəhrayı ikili":"item_7d92fc91-4999-4331-8722-0736bc4c5c6d.jpg",
+  "Dəst - gümüşü boyunbağı - qolbaq ürək charm'lı polad":"item_81689ab7-c07e-43e6-8c80-5434194ae4cd.jpg",
+  "Sırğa - qızılı çiçək qaşlı kiçik":"item_bbae44b9-6f59-4bec-ac2c-40c258943f5b.jpg"
+};
+
+let products = [];
+let sales = [];
+let cart = [];
+let currentCategory = 'all';
+let pendingOrder = null;
+let nextProductId = 100;
+let antiGravityActive = false;
+let animFrameId = null;
+let particles = [];
+
+function loadData(){
+  const p = localStorage.getItem('aliel_products');
+  if(p){ products=JSON.parse(p); } else { products=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); saveProducts(); }
+  const s = localStorage.getItem('aliel_sales');
+  if(s){ sales=JSON.parse(s); } else { sales=[]; saveSales(); }
+  const n = localStorage.getItem('aliel_nextId');
+  if(n){ nextProductId=parseInt(n); } else { nextProductId=products.length+100; }
+  const ag = localStorage.getItem('aliel_antiGravity');
+  if(ag){ antiGravityActive=ag==='true'; }
+}
+
+function saveProducts(){ localStorage.setItem('aliel_products',JSON.stringify(products)); }
+function saveSales(){ localStorage.setItem('aliel_sales',JSON.stringify(sales)); }
+function saveNextId(){ localStorage.setItem('aliel_nextId',nextProductId.toString()); }
+
+function getProductImage(name){
+  const f = JPG_MAP[name];
+  if(!f) return '';
+  return JPG_BASE + f;
+}
+
+// =============================================
+// TOAST
+// =============================================
+function toast(msg, type='success'){
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className='toast '+type;
+  const icons={success:'check-circle',error:'alert-circle',info:'info'};
+  t.innerHTML='<i data-lucide="'+(icons[type]||'info')+'" style="width:18px;height:18px;flex-shrink:0"></i>'+msg;
+  c.appendChild(t);
+  lucide.createIcons({attrs:{width:18,height:18}},t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(100%)'; t.style.transition='all .3s'; setTimeout(()=>t.remove(),300); },3000);
+}
+
+// =============================================
+// CATALOG
+// =============================================
+let catFilter='all', searchQuery='';
+
+function renderCatalog(){
+  const query = (document.getElementById('searchInput').value||'').toLowerCase().trim();
+  searchQuery=query;
+  let filtered = products;
+  if(catFilter!=='all') filtered=filtered.filter(p=>p.category===catFilter);
+  if(query) filtered=filtered.filter(p=>p.name.toLowerCase().includes(query)||p.sku.toLowerCase().includes(query));
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyState');
+  if(filtered.length===0){
+    grid.innerHTML='';
+    empty.style.display='block';
+    return;
+  }
+  empty.style.display='none';
+  if(antiGravityActive){
+    grid.innerHTML='';
+    grid.style.display='block';
+    grid.style.position='relative';
+    grid.style.minHeight='80vh';
+    const container = document.createElement('div');
+    container.className='anti-gravity-container';
+    container.id='agContainer';
+    filtered.forEach(p=>{
+      const card = createProductCard(p,true);
+      container.appendChild(card);
+    });
+    grid.appendChild(container);
+    initAntiGravity();
+  } else {
+    grid.style.display='grid';
+    grid.style.gridTemplateColumns='repeat(auto-fill,minmax(250px,1fr))';
+    grid.innerHTML=filtered.map(p=>createProductCardHTML(p)).join('');
+    stopAntiGravity();
+  }
+  lucide.createIcons();
+}
+
+function createProductCardHTML(p, forAG=false){
+  const imgSrc = p.image||getProductImage(p.name);
+  const inStock = p.stock>0;
+  const catNames={sırğa:'Sırğa',qolbaq:'Qolbaq',dəst:'Dəst',boyunbağı:'Boyunbağı'};
+  return '<div class="product-card" data-id="'+p.id+(forAG?' data-ag="1"':'')+'">'+
+    '<div class="img-wrap">'+
+      (imgSrc?'<img src="'+imgSrc+'" alt="'+p.name+'" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=img-placeholder><i data-lucide=gem style=width:48px;height:48px></i></div>\'">':'<div class="img-placeholder"><i data-lucide="gem" style="width:48px;height:48px"></i></div>')+
+    '</div>'+
+    '<div style="padding:14px 16px 16px">'+
+      '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">'+
+        '<span style="font-size:11px;color:#999;background:#f5f5f5;padding:2px 8px;border-radius:4px">'+(catNames[p.category]||p.category)+'</span>'+
+        '<span style="font-size:11px;color:#bbb">'+p.sku+'</span>'+
+      '</div>'+
+      '<h4 style="font-size:14px;font-weight:600;color:#333;line-height:1.3;margin-bottom:6px;font-family:\'Playfair Display\',serif">'+p.name+'</h4>'+
+      '<div style="display:flex;align-items:center;justify-content:space-between">'+
+        '<span class="font-display" style="font-size:18px;font-weight:700;color:var(--plum)">'+p.price.toFixed(2)+'<span style="font-size:12px;font-weight:400"> AZN</span></span>'+
+        (inStock?'<span class="stock-badge inStock"><i data-lucide="check" style="width:12px;height:12px"></i> Stokda: '+p.stock+'</span>':'<span class="stock-badge outOfStock"><i data-lucide="x" style="width:12px;height:12px"></i> Bitib</span>')+
+      '</div>'+
+      (inStock?'<button class="btn btn-primary btn-sm add-to-cart" style="width:100%;margin-top:10px" onclick="addToCart('+p.id+')"><i data-lucide="shopping-bag" style="width:14px;height:14px"></i> Səbətə at</button>':'<button class="btn btn-outline btn-sm" style="width:100%;margin-top:10px;opacity:.5" disabled>Bitib</button>')+
+    '</div></div>';
+}
+
+function createProductCard(p, forAG=false){
+  const div = document.createElement('div');
+  div.innerHTML=createProductCardHTML(p,forAG);
+  return div.firstElementChild;
+}
+
+// =============================================
+// CATEGORY TABS
+// =============================================
+function renderCategoryTabs(){
+  const cats = ['all',...new Set(products.map(p=>p.category))];
+  const names={all:'Hamısı',sırğa:'Sırğa',qolbaq:'Qolbaq',dəst:'Dəst',boyunbağı:'Boyunbağı'};
+  document.getElementById('catTabs').innerHTML=cats.map(c=>
+    '<button class="cat-tab'+(catFilter===c?' active':'')+'" data-cat="'+c+'" onclick="setCategory(\''+c+'\')">'+(names[c]||c)+'</button>'
+  ).join('');
+}
+
+function setCategory(c){ catFilter=c; renderCategoryTabs(); renderCatalog(); }
+
+// =============================================
+// CART
+// =============================================
+function toggleCart(){
+  document.getElementById('cartOverlay').classList.toggle('active');
+  document.getElementById('cartSidebar').classList.toggle('open');
+}
+
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  if(!p||p.stock<1){ toast('Bu məhsul stokda yoxdur','error'); return; }
+  const existing = cart.find(x=>x.id===id);
+  if(existing){
+    if(existing.qty>=p.stock){ toast('Stokda cəmi '+p.stock+' ədəd var','error'); return; }
+    existing.qty++;
+  } else {
+    cart.push({id:p.id,name:p.name,price:p.price,cost:p.cost,qty:1,maxStock:p.stock});
+  }
+  renderCart(); toast(p.name+' səbətə əlavə edildi');
+}
+
+function removeFromCart(id){ cart=cart.filter(x=>x.id!==id); renderCart(); }
+function updateQty(id,delta){
+  const item = cart.find(x=>x.id===id);
+  if(!item) return;
+  const p = products.find(x=>x.id===id);
+  const max = p?p.stock:item.maxStock;
+  item.qty+=delta;
+  if(item.qty<=0){ removeFromCart(id); return; }
+  if(item.qty>max){ item.qty=max; toast('Maksimum stok: '+max,'error'); }
+  renderCart();
+}
+
+function clearCart(){ cart=[]; renderCart(); }
+
+function renderCart(){
+  const items = document.getElementById('cartItems');
+  const total = document.getElementById('cartTotal');
+  const count = document.getElementById('cartCount');
+  const itemCount = document.getElementById('cartItemCount');
+  if(cart.length===0){
+    items.innerHTML='<div style="text-align:center;padding:40px 0;color:#ccc"><i data-lucide="shopping-bag" style="width:48px;height:48px;margin:0 auto 12px;display:block;opacity:.4"></i><p>Səbət boşdur</p></div>';
+    total.textContent='0 AZN';
+    count.textContent='0';
+    itemCount.textContent='0 məhsul';
+    lucide.createIcons();
+    return;
+  }
+  let sum=0, qtyTotal=0;
+  items.innerHTML=cart.map(item=>{
+    const sub = item.price*item.qty;
+    sum+=sub; qtyTotal+=item.qty;
+    return '<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f5f5f5">'+
+      '<div style="flex:1">'+
+        '<p style="font-size:14px;font-weight:600;color:#333;font-family:\'Playfair Display\',serif">'+item.name+'</p>'+
+        '<p style="font-size:13px;color:var(--plum);font-weight:600">'+item.price.toFixed(2)+' AZN</p>'+
+        '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">'+
+          '<button class="btn btn-ghost btn-sm" style="padding:2px 8px;border-radius:6px" onclick="updateQty('+item.id+',-1)"><i data-lucide="minus" style="width:14px;height:14px"></i></button>'+
+          '<span style="font-weight:600;font-size:14px;min-width:20px;text-align:center">'+item.qty+'</span>'+
+          '<button class="btn btn-ghost btn-sm" style="padding:2px 8px;border-radius:6px" onclick="updateQty('+item.id+',1)"><i data-lucide="plus" style="width:14px;height:14px"></i></button>'+
+          '<span style="font-size:12px;color:#999">= '+sub.toFixed(2)+' AZN</span>'+
+          '<button class="btn btn-ghost btn-sm" style="padding:2px 8px;border-radius:6px;margin-left:auto" onclick="removeFromCart('+item.id+')"><i data-lucide="trash-2" style="width:14px;height:14px;color:#dc3545"></i></button>'+
+        '</div>'+
+      '</div></div>';
+  }).join('');
+  total.textContent=sum.toFixed(2)+' AZN';
+  count.textContent=qtyTotal;
+  itemCount.textContent=qtyTotal+' məhsul';
+  lucide.createIcons();
+}
+
+// =============================================
+// INSTAGRAM ORDER
+// =============================================
+function orderViaInstagram(){
+  if(cart.length===0){ toast('Səbət boşdur','error'); return; }
+  pendingOrder = {items:[...cart],total:cart.reduce((s,i)=>s+i.price*i.qty,0),totalCost:cart.reduce((s,i)=>s+i.cost*i.qty,0)};
+  window.open('https://www.instagram.com/alielgift/','_blank');
+  setTimeout(()=>showOrderConfirm(),1200);
+}
+
+function showOrderConfirm(){
+  if(!pendingOrder){ toast('Sifariş məlumatı tapılmadı','error'); return; }
+  const summary = document.getElementById('orderConfirmSummary');
+  summary.innerHTML='<div style="font-size:13px;color:#666;margin-bottom:8px"><strong>Sifariş xülasəsi:</strong></div>'+
+    pendingOrder.items.map(i=>'<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0"><span>'+i.name+' ×'+i.qty+'</span><span style="font-weight:600">'+(i.price*i.qty).toFixed(2)+' AZN</span></div>').join('')+
+    '<div style="border-top:1px solid #ddd;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--plum)"><span>Cəmi:</span><span>'+pendingOrder.total.toFixed(2)+' AZN</span></div>';
+  document.getElementById('orderConfirmModal').classList.add('active');
+}
+
+function closeOrderConfirm(recordSale){
+  document.getElementById('orderConfirmModal').classList.remove('active');
+  if(recordSale&&pendingOrder){
+    pendingOrder.items.forEach(item=>{
+      const p = products.find(x=>x.id===item.id);
+      if(p) p.stock = Math.max(0, p.stock - item.qty);
+    });
+    const sale = {
+      id: Date.now(),
+      date: new Date().toISOString(),
+      items: pendingOrder.items.map(i=>({productId:i.id,name:i.name,qty:i.qty,price:i.price,cost:i.cost})),
+      totalRevenue: pendingOrder.total,
+      totalCost: pendingOrder.totalCost,
+      profit: pendingOrder.total - pendingOrder.totalCost
+    };
+    sales.push(sale);
+    saveProducts(); saveSales();
+    if(document.getElementById('adminPanel').classList.contains('active')){
+      if(document.querySelector('.admin-tab.active[data-tab="stats"]')) renderAdminStats();
+      if(document.querySelector('.admin-tab.active[data-tab="sales"]')) renderAdminSales();
+      renderAdminInventory();
+    }
+    toast('Sifariş qeydə alındı! Mənfəət: '+sale.profit.toFixed(2)+' AZN','success');
+    renderCatalog();
+  }
+  cart=[];
+  pendingOrder=null;
+  renderCart();
+  if(document.getElementById('cartSidebar').classList.contains('open')) toggleCart();
+}
+
+// =============================================
+// ADMIN
+// =============================================
+let adminPassword='admin123';
+let adminLoggedIn=false;
+let _loginAttempts=0, _loginLockout=null, _adminTimer=null, _adminActivity=0;
+
+document.addEventListener('keydown',function(e){
+  if(adminLoggedIn){
+    _adminActivity=Date.now();
+    if(e.key==='Escape') closeAdmin();
+    return;
+  }
+  const seq = ['a','d','m','i','n'];
+  if(!window._keySeq) window._keySeq=[];
+  window._keySeq.push(e.key.toLowerCase());
+  if(window._keySeq.length>seq.length) window._keySeq.shift();
+  if(window._keySeq.join('')===seq.join('')){
+    window._keySeq=[];
+    showAdminLogin();
+  }
+});
+
+function showAdminLogin(){
+  if(_loginLockout&&Date.now()<_loginLockout) return;
+  document.getElementById('adminLoginModal').classList.add('active');
+  setTimeout(()=>document.getElementById('adminPassInput').focus(),100);
+}
+function closeAdminLogin(){ document.getElementById('adminLoginModal').classList.remove('active'); }
+
+function loginAdmin(){
+  const pass = document.getElementById('adminPassInput').value;
+  if(_loginLockout&&Date.now()<_loginLockout){
+    toast('Çox cəhd etdiniz, bir az gözləyin','error');
+    return;
+  }
+  if(pass===adminPassword){
+    _loginAttempts=0;
+    adminLoggedIn=true;
+    closeAdminLogin();
+    openAdmin();
+    document.getElementById('adminPassInput').value='';
+  } else {
+    _loginAttempts++;
+    if(_loginAttempts>=5){
+      _loginLockout=Date.now()+30000;
+      _loginAttempts=0;
+      toast('Həddindən artıq cəhd. 30 saniyə gözləyin.','error');
+    } else {
+      toast('Giriş uğursuz oldu','error');
+    }
+  }
+}
+
+function resetAdminTimer(){
+  if(_adminTimer) clearTimeout(_adminTimer);
+  _adminTimer=setTimeout(()=>{
+    if(adminLoggedIn){ toast('Təhlükəsizlik səbəbindən panel bağlandı','info'); closeAdmin(); }
+  },300000);
+}
+
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('active');
+  document.getElementById('adminPanel').classList.add('active');
+  _adminActivity=Date.now();
+  resetAdminTimer();
+  renderAdminStats();
+  renderAdminInventory();
+  renderAdminSales();
+  renderAdminSettings();
+  lucide.createIcons();
+}
+
+function closeAdmin(){
+  document.getElementById('adminOverlay').classList.remove('active');
+  document.getElementById('adminPanel').classList.remove('active');
+  document.querySelectorAll('.admin-tab-content').forEach(el=>el.style.display='none');
+  document.getElementById('adminStats').style.display='block';
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('.admin-tab[data-tab="stats"]').classList.add('active');
+  if(_adminTimer){ clearTimeout(_adminTimer); _adminTimer=null; }
+  adminLoggedIn=false;
+}
+
+function switchAdminTab(tab){
+  if(adminLoggedIn) resetAdminTimer();
+  document.querySelectorAll('.admin-tab-content').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('.admin-tab[data-tab="'+tab+'"]').classList.add('active');
+  document.getElementById('admin'+tab.charAt(0).toUpperCase()+tab.slice(1)).style.display='block';
+  if(tab==='stats') renderAdminStats();
+  if(tab==='inventory') renderAdminInventory();
+  if(tab==='sales') renderAdminSales();
+  if(tab==='settings') renderAdminSettings();
+  lucide.createIcons();
+}
+
+// ----- Stats -----
+function renderAdminStats(){
+  const el = document.getElementById('adminStats');
+  const totalRev = sales.reduce((s,x)=>s+x.totalRevenue,0);
+  const totalCost = sales.reduce((s,x)=>s+x.totalCost,0);
+  const profit = totalRev - totalCost;
+  const totalStock = products.reduce((s,x)=>s+x.stock,0);
+  const totalProducts = products.length;
+  const totalSold = sales.reduce((s,x)=>s+x.items.reduce((a,i)=>a+i.qty,0),0);
+  el.innerHTML='<div style="margin-bottom:20px"><h3 class="font-display" style="font-size:22px;color:var(--plum)">📊 Maliyyə Statistika</h3></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px">'+
+      statCard('Ümumi Gəlir',totalRev.toFixed(2)+' AZN','trending-up','#2e7d32','#e8f5e9')+
+      statCard('Ümumi Xərc (Maya)',totalCost.toFixed(2)+' AZN','trending-down','#c62828','#fce4ec')+
+      statCard('Xalis Mənfəət',profit.toFixed(2)+' AZN','dollar-sign',profit>=0?'#2e7d32':'#c62828','#fff')+
+      statCard('Satılan Məhsul',totalSold+' ədəd','package','var(--plum)','#fce8ea')+
+      statCard('Stokdakı Məhsul',totalStock+' ədəd','boxes','#1565c0','#e3f2fd')+
+      statCard('Məhsul Sayı',totalProducts,'gem','var(--gold)','#fff8e1')+
+    '</div>'+
+    '<div style="background:#f9f9f9;border-radius:12px;padding:20px">'+
+      '<h4 class="font-display" style="font-size:16px;color:var(--plum);margin-bottom:12px">Son Satışlar</h4>'+
+      (sales.length===0?'<p style="color:#999;text-align:center;padding:20px">Hələ satış yoxdur</p>':''+
+      sales.slice(-5).reverse().map(s=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:13px"><span>'+formatDate(s.date)+'</span><span>'+s.items.map(i=>i.name.slice(0,20)).join(', ')+'</span><span style="font-weight:600">'+s.totalRevenue.toFixed(2)+' AZN</span></div>').join(''))+
+    '</div>';
+}
+
+function statCard(label,value,icon,bg,iconBg){
+  return '<div style="background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'+
+    '<div style="display:flex;align-items:center;gap:10px">'+
+      '<div style="width:40px;height:40px;background:'+iconBg+';border-radius:10px;display:flex;align-items:center;justify-content:center"><i data-lucide="'+icon+'" style="width:20px;height:20px;color:'+bg+'"></i></div>'+
+      '<div><div style="font-size:12px;color:#999">'+label+'</div><div class="font-display" style="font-size:20px;font-weight:700;color:'+bg+'">'+value+'</div></div>'+
+    '</div></div>';
+}
+
+// ----- Inventory -----
+function renderAdminInventory(){
+  const el = document.getElementById('adminInventory');
+  el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">'+
+    '<h3 class="font-display" style="font-size:22px;color:var(--plum)">📦 İnventar İdarəetmə</h3>'+
+    '<div style="display:flex;gap:8px">'+
+      '<button class="btn btn-primary btn-sm" onclick="showAddProductForm()"><i data-lucide="plus" style="width:14px;height:14px"></i> Yeni Məhsul</button>'+
+      '<button class="btn btn-outline btn-sm" onclick="document.getElementById(\'csvFileInput\').click()"><i data-lucide="file-spreadsheet" style="width:14px;height:14px"></i> CSV</button>'+
+    '</div></div>'+
+    '<div class="table-wrap"><table>'+
+    '<thead><tr><th>#</th><th>SKU</th><th>Ad</th><th>Kateqoriya</th><th>Maya</th><th>Satış</th><th>Stok</th><th>Şəkil</th><th>Əməliyyat</th></tr></thead><tbody>'+
+    products.map((p,i)=>'<tr>'+
+      '<td>'+(i+1)+'</td>'+
+      '<td style="font-weight:500">'+p.sku+'</td>'+
+      '<td>'+p.name+'</td>'+
+      '<td>'+p.category+'</td>'+
+      '<td>'+p.cost.toFixed(2)+' AZN</td>'+
+      '<td style="font-weight:600;color:var(--plum)">'+p.price.toFixed(2)+' AZN</td>'+
+      '<td>'+(p.stock>0?'<span style="color:#2e7d32;font-weight:600">'+p.stock+'</span>':'<span style="color:#c62828">0</span>')+'</td>'+
+      '<td>'+(p.image?'<span style="color:#2e7d32">✔</span>':'<span style="color:#999">—</span>')+'</td>'+
+      '<td><div style="display:flex;gap:4px">'+
+        '<button class="btn btn-ghost btn-sm" onclick="editProductForm('+p.id+')" title="Redaktə"><i data-lucide="pencil" style="width:14px;height:14px"></i></button>'+
+        '<button class="btn btn-ghost btn-sm" onclick="uploadProductImage('+p.id+')" title="Şəkil"><i data-lucide="image" style="width:14px;height:14px"></i></button>'+
+        '<button class="btn btn-ghost btn-sm" onclick="deleteProduct('+p.id+')" title="Sil"><i data-lucide="trash-2" style="width:14px;height:14px;color:#dc3545"></i></button>'+
+      '</div></td>'+
+    '</tr>').join('')+
+    '</tbody></table></div>';
+  // Image upload tracking
+  window._uploadTargetId = null;
+}
+
+function showAddProductForm(p){
+  closeProductForm();
+  const isEdit = !!p;
+  const title = isEdit ? 'Məhsulu Redaktə Et' : 'Yeni Məhsul';
+  const m = document.createElement('div');
+  m.className='modal-overlay active';
+  m.id='productFormModal';
+  m.innerHTML='<div class="modal-box" style="max-width:500px">'+
+    '<h3 class="font-display" style="font-size:20px;color:var(--plum);margin-bottom:16px">'+title+'</h3>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
+      '<div style="grid-column:1/-1"><label style="font-size:12px;color:#666;display:block;margin-bottom:4px">Məhsul Adı</label><input class="form-input" id="pfName" value="'+(p?p.name:'')+'"></div>'+
+      '<div><label style="font-size:12px;color:#666;display:block;margin-bottom:4px">SKU</label><input class="form-input" id="pfSku" value="'+(p?p.sku:'')+'"></div>'+
+      '<div><label style="font-size:12px;color:#666;display:block;margin-bottom:4px">Kateqoriya</label>'+
+        '<select class="form-select" id="pfCategory"><option value="sırğa" '+(p&&p.category==='sırğa'?'selected':'')+'>Sırğa</option><option value="qolbaq" '+(p&&p.category==='qolbaq'?'selected':'')+'>Qolbaq</option><option value="boyunbağı" '+(p&&p.category==='boyunbağı'?'selected':'')+'>Boyunbağı</option><option value="dəst" '+(p&&p.category==='dəst'?'selected':'')+'>Dəst</option></select></div>'+
+      '<div><label style="font-size:12px;color:#666;display:block;margin-bottom:4px">Maya Dəyəri (AZN)</label><input class="form-input" id="pfCost" type="number" step="0.01" value="'+(p?p.cost:'')+'"></div>'+
+      '<div><label style="font-size:12px;color:#666;display:block;margin-bottom:4px">Satış Qiyməti (AZN)</label><input class="form-input" id="pfPrice" type="number" step="0.01" value="'+(p?p.price:'')+'"></div>'+
+      '<div><label style="font-size:12px;color:#666;display:block;margin-bottom:4px">Stok Sayı</label><input class="form-input" id="pfStock" type="number" value="'+(p?p.stock:'')+'"></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:8px;margin-top:16px">'+
+      '<button class="btn btn-ghost" style="flex:1" onclick="closeProductForm()">Ləğv et</button>'+
+      '<button class="btn btn-primary" style="flex:1" onclick="saveProductForm('+(p?p.id:'null')+')">'+(isEdit?'Yadda saxla':'Əlavə et')+'</button>'+
+    '</div></div>';
+  document.body.appendChild(m);
+}
+
+function editProductForm(id){
+  const p = products.find(x=>x.id===id);
+  if(p) showAddProductForm(p);
+}
+
+function closeProductForm(){ const m=document.getElementById('productFormModal'); if(m) m.remove(); }
+
+function saveProductForm(id){
+  const name = document.getElementById('pfName').value.trim();
+  const sku = document.getElementById('pfSku').value.trim();
+  const category = document.getElementById('pfCategory').value;
+  const cost = parseFloat(document.getElementById('pfCost').value);
+  const price = parseFloat(document.getElementById('pfPrice').value);
+  const stock = parseInt(document.getElementById('pfStock').value)||0;
+  if(!name||!sku){ toast('Ad və SKU tələb olunur','error'); return; }
+  if(isNaN(cost)||isNaN(price)){ toast('Düzgün qiymət daxil edin','error'); return; }
+  if(id!==null&&id!==undefined&&id!=='null'){
+    const p = products.find(x=>x.id===id);
+    if(p){ p.name=name; p.sku=sku; p.category=category; p.cost=cost; p.price=price; p.stock=stock; }
+  } else {
+    const newId = nextProductId++;
+    products.push({id:newId,category,sku,name,cost,price,stock});
+    saveNextId();
+  }
+  saveProducts();
+  closeProductForm();
+  renderAdminInventory();
+  renderCatalog();
+  renderCategoryTabs();
+  toast('Məhsul '+(id!==null&&id!==undefined&&id!=='null'?'yeniləndi':'əlavə edildi'));
+  lucide.createIcons();
+}
+
+function deleteProduct(id){
+  if(!confirm('Bu məhsulu silmək istədiyinizə əminsiniz?')) return;
+  products = products.filter(x=>x.id!==id);
+  saveProducts();
+  renderAdminInventory();
+  renderCatalog();
+  renderCategoryTabs();
+  toast('Məhsul silindi');
+}
+
+function uploadProductImage(id){
+  window._uploadTargetId = id;
+  document.getElementById('imageFileInput').click();
+}
+
+function handleImageUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const dataUrl = ev.target.result;
+    const id = window._uploadTargetId;
+    if(id){
+      const p = products.find(x=>x.id===id);
+      if(p){ p.image=dataUrl; saveProducts(); renderAdminInventory(); renderCatalog(); toast('Şəkil yükləndi'); }
+    }
+  };
+  reader.readAsDataURL(file);
+  e.target.value='';
+}
+
+// ----- Sales -----
+function renderAdminSales(){
+  const el = document.getElementById('adminSales');
+  if(sales.length===0){
+    el.innerHTML='<div style="text-align:center;padding:40px"><i data-lucide="receipt" style="width:48px;height:48px;color:#ddd;margin:0 auto 12px;display:block"></i><p style="color:#999">Hələ satış yoxdur</p></div>';
+    return;
+  }
+  el.innerHTML='<div style="margin-bottom:16px"><h3 class="font-display" style="font-size:22px;color:var(--plum)">🧾 Satış Defteri</h3></div>'+
+    '<div class="table-wrap"><table><thead><tr><th>Tarix</th><th>Saat</th><th>Məhsullar</th><th>Gəlir</th><th>Xərc</th><th>Mənfəət</th></tr></thead><tbody>'+
+    sales.slice().reverse().map(s=>'<tr>'+
+      '<td>'+formatDate(s.date)+'</td>'+
+      '<td>'+formatTime(s.date)+'</td>'+
+      '<td>'+s.items.map(i=>i.name.slice(0,25)+(i.name.length>25?'…':'')+' ×'+i.qty).join('<br>')+'</td>'+
+      '<td style="font-weight:600;color:#2e7d32">'+s.totalRevenue.toFixed(2)+' AZN</td>'+
+      '<td style="color:#c62828">'+s.totalCost.toFixed(2)+' AZN</td>'+
+      '<td style="font-weight:600;color:'+(s.profit>=0?'var(--plum)':'#c62828')+'">'+s.profit.toFixed(2)+' AZN</td>'+
+    '</tr>').join('')+
+    '</tbody></table></div>'+
+    '<div style="display:flex;justify-content:space-between;padding:12px 16px;background:#f9f9f9;border-radius:12px;margin-top:12px;font-weight:600;font-size:15px">'+
+      '<span>Cəmi:</span>'+
+      '<span>'+sales.reduce((s,x)=>s+x.totalRevenue,0).toFixed(2)+' AZN gəlir / '+sales.reduce((s,x)=>s+x.profit,0).toFixed(2)+' AZN mənfəət</span>'+
+    '</div>';
+}
+
+// ----- Settings -----
+function renderAdminSettings(){
+  const el = document.getElementById('adminSettings');
+  el.innerHTML='<div style="margin-bottom:20px"><h3 class="font-display" style="font-size:22px;color:var(--plum)">⚙️ Ayarlar</h3></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">'+
+
+    '<div style="background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'+
+      '<h4 style="font-size:14px;font-weight:600;margin-bottom:12px;color:#333">📤 Eksport Məlumat</h4>'+
+      '<p style="font-size:12px;color:#999;margin-bottom:12px">Bütün məlumatları JSON formatında yükləyin</p>'+
+      '<button class="btn btn-primary btn-sm" onclick="exportData()"><i data-lucide="download" style="width:14px;height:14px"></i> Yüklə (JSON)</button>'+
+    '</div>'+
+
+    '<div style="background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'+
+      '<h4 style="font-size:14px;font-weight:600;margin-bottom:12px;color:#333">📥 İmport Məlumat</h4>'+
+      '<p style="font-size:12px;color:#999;margin-bottom:12px">JSON faylını yükləyərək məlumatları bərpa edin</p>'+
+      '<button class="btn btn-outline btn-sm" onclick="document.getElementById(\'importFileInput\').click()"><i data-lucide="upload" style="width:14px;height:14px"></i> Yüklə (JSON)</button>'+
+    '</div>'+
+
+    '<div style="background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'+
+      '<h4 style="font-size:14px;font-weight:600;margin-bottom:12px;color:#333">📄 CSV İmport</h4>'+
+      '<p style="font-size:12px;color:#999;margin-bottom:12px">CSV faylı ilə toplu məhsul əlavə etmə</p>'+
+      '<button class="btn btn-outline btn-sm" onclick="document.getElementById(\'csvFileInput\').click()"><i data-lucide="file-spreadsheet" style="width:14px;height:14px"></i> CSV Yüklə</button>'+
+    '</div>'+
+
+    '<div style="background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'+
+      '<h4 style="font-size:14px;font-weight:600;margin-bottom:12px;color:#333">🚀 Anti-Gravity Mod</h4>'+
+      '<p style="font-size:12px;color:#999;margin-bottom:12px">'+(antiGravityActive?'Aktiv — məhsullar süzür':'Deaktiv — standart görünüş')+'</p>'+
+      '<button class="btn '+(antiGravityActive?'btn-danger':'btn-gold')+' btn-sm" onclick="toggleAntiGravity()">'+
+        '<i data-lucide="refresh-cw" style="width:14px;height:14px"></i> '+(antiGravityActive?'Deaktiv et':'Aktiv et')+
+      '</button>'+
+    '</div>'+
+
+    '<div style="background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'+
+      '<h4 style="font-size:14px;font-weight:600;margin-bottom:12px;color:#333">🔑 Giriş Şifrəsi</h4>'+
+      '<p style="font-size:12px;color:#999;margin-bottom:12px">Panelə giriş şifrəsini dəyişdirin</p>'+
+      '<div style="display:flex;gap:8px"><input type="password" id="newPasswordInput" class="form-input" placeholder="Yeni şifrə" style="flex:1"><button class="btn btn-primary btn-sm" onclick="changePassword()">Dəyiş</button></div>'+
+    '</div>'+
+
+    '</div>';
+}
+
+function changePassword(){
+  const np = document.getElementById('newPasswordInput').value.trim();
+  if(!np||np.length<4){ toast('Şifrə ən az 4 simvol olmalıdır','error'); return; }
+  adminPassword=np;
+  toast('Şifrə dəyişdirildi');
+  document.getElementById('newPasswordInput').value='';
+}
+
+// =============================================
+// ANTI-GRAVITY
+// =============================================
+function toggleAntiGravity(){
+  antiGravityActive=!antiGravityActive;
+  localStorage.setItem('aliel_antiGravity',antiGravityActive);
+  renderCatalog();
+  if(document.getElementById('adminPanel').classList.contains('active')) renderAdminSettings();
+}
+
+function initAntiGravity(){
+  stopAntiGravity();
+  const container = document.getElementById('agContainer');
+  if(!container) return;
+  const cards = container.querySelectorAll('.product-card');
+  const rect = container.getBoundingClientRect();
+  const w = rect.width||window.innerWidth-80;
+  const h = rect.height||window.innerHeight-200;
+  particles = [];
+  cards.forEach((card,i)=>{
+    const cw = Math.min(260, w*0.3);
+    const ch = 340;
+    const x = Math.random()*(w-cw);
+    const y = Math.random()*(h-ch);
+    card.style.position='absolute';
+    card.style.width=cw+'px';
+    card.style.left=x+'px';
+    card.style.top=y+'px';
+    card.style.zIndex=Math.floor(Math.random()*100);
+    particles.push({
+      el:card, x, y, vx: (Math.random()-0.5)*4, vy: (Math.random()-0.5)*4 - 1,
+      w:cw, h:ch, rot: (Math.random()-0.5)*10,
+      vr: (Math.random()-0.5)*0.5
+    });
+  });
+  animateAntiGravity(w,h);
+}
+
+function animateAntiGravity(w,h){
+  if(!antiGravityActive||particles.length===0) return;
+  particles.forEach(p=>{
+    p.vy -= 0.05;
+    p.vx *= 0.999;
+    p.vy *= 0.999;
+    p.x += p.vx;
+    p.y += p.vy;
+    if(p.x<0){ p.x=0; p.vx*=-0.8; }
+    if(p.x>w-p.w){ p.x=w-p.w; p.vx*=-0.8; }
+    if(p.y<0){ p.y=0; p.vy*=-0.8; }
+    if(p.y>h-p.h){ p.y=h-p.h; p.vy*=-0.8; }
+    p.rot += p.vr;
+    p.el.style.transform='translate('+p.x+'px,'+p.y+'px) rotate('+p.rot+'deg)';
+  });
+  animFrameId = requestAnimationFrame(()=>animateAntiGravity(w,h));
+}
+
+function stopAntiGravity(){
+  if(animFrameId){ cancelAnimationFrame(animFrameId); animFrameId=null; }
+  particles=[];
+}
+
+// =============================================
+// EXPORT / IMPORT
+// =============================================
+function exportData(){
+  const data = {products,sales,nextProductId};
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='aliel_gift_data_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  toast('Məlumatlar yükləndi');
+}
+
+function handleJSONImport(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try {
+      const data = JSON.parse(ev.target.result);
+      if(data.products){ products=data.products; saveProducts(); }
+      if(data.sales){ sales=data.sales; saveSales(); }
+      if(data.nextProductId){ nextProductId=data.nextProductId; saveNextId(); }
+      renderCatalog(); renderCategoryTabs();
+      if(document.getElementById('adminPanel').classList.contains('active')){
+        renderAdminStats(); renderAdminInventory(); renderAdminSales(); renderAdminSettings();
+      }
+      toast('Məlumatlar uğurla import edildi');
+    } catch(err){
+      toast('Xəta: JSON formatı yanlışdır','error');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+function handleCSVImport(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try {
+      const lines = ev.target.result.split('\n').filter(l=>l.trim());
+      if(lines.length<2){ toast('CSV faylı boşdur və ya yalnız başlıq var','error'); return; }
+      const headers = lines[0].split(',').map(h=>h.trim().toLowerCase());
+      const h = headers;
+      const idx={};
+      idx.category = h.indexOf('category')>=0 ? h.indexOf('category') : h.indexOf('kateqoriya');
+      idx.name = h.indexOf('name')>=0 ? h.indexOf('name') : h.indexOf('ad');
+      idx.sku = h.indexOf('sku');
+      idx.cost = h.indexOf('cost')>=0 ? h.indexOf('cost') : h.indexOf('maya');
+      idx.price = h.indexOf('price')>=0 ? h.indexOf('price') : (h.indexOf('qiymət')>=0 ? h.indexOf('qiymət') : h.indexOf('satış'));
+      idx.stock = h.indexOf('stock')>=0 ? h.indexOf('stock') : h.indexOf('stok');
+      let added=0;
+      for(let i=1;i<lines.length;i++){
+        const vals = lines[i].split(',').map(v=>v.trim());
+        const name = vals[idx.name];
+        if(!name) continue;
+        const cat = vals[idx.category]||'sırğa';
+        const sku = vals[idx.sku]||'CSV-'+(nextProductId);
+        const cost = parseFloat(vals[idx.cost])||0;
+        const price = parseFloat(vals[idx.price])||0;
+        const stock = parseInt(vals[idx.stock])||0;
+        products.push({id:nextProductId++,category:cat,name,sku,cost,price,stock});
+        added++;
+      }
+      saveProducts(); saveNextId();
+      renderCatalog(); renderCategoryTabs();
+      if(document.getElementById('adminPanel').classList.contains('active')) renderAdminInventory();
+      toast(added+' məhsul CSV-dən əlavə edildi');
+    } catch(err){
+      toast('CSV import xətası: '+err.message,'error');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+// =============================================
+// HELPERS
+// =============================================
+function formatDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
+function formatTime(iso){
+  const d = new Date(iso);
+  return d.toLocaleTimeString('az-AZ',{hour:'2-digit',minute:'2-digit'});
+}
+
+function openPrint(){ window.print(); }
+
+// =============================================
+// RESIZE HANDLER FOR ANTI-GRAVITY
+// =============================================
+let resizeTimer;
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    if(antiGravityActive){
+      const container = document.getElementById('agContainer');
+      if(container){
+        const rect = container.getBoundingClientRect();
+        const w = rect.width||window.innerWidth-80;
+        const h = rect.height||window.innerHeight-200;
+        particles.forEach(p=>{
+          if(p.x>w-p.w) p.x=w-p.w;
+          if(p.y>h-p.h) p.y=h-p.h;
+        });
+      }
+    }
+  },200);
+});
+
+// =============================================
+// INIT
+// =============================================
+loadData();
+renderCategoryTabs();
+renderCatalog();
+renderCart();
+lucide.createIcons();
+</script>
+</body>
+</html>
